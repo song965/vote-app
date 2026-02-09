@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>票数测试</title>
+    <style>
+        body {
+            font-family: -apple-system, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            text-align: center;
+        }
+        .app-container {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 0 auto;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        th {
+            background: #007aff;
+            color: white;
+            padding: 12px;
+        }
+        td {
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+        }
+        .total {
+            background: #e3f2fd;
+            font-weight: bold;
+        }
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid #007aff;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .option:active {
+            background: #007aff;
+            color: white;
+        }
+        .result-page {
+            display: none;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .continue-btn {
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div id="testPage">
+            <h2>📊 票数统计表格</h2>
+            <table>
+                <tr><th>姓名</th><th>胡杨</th><th>曹毅</th><th>赵旭</th><th>合计</th></tr>
+                <tr><td><b>票数</b></td><td>234</td><td>456</td><td>345</td><td class="total">1035</td></tr>
+            </table>
+            <h3>❓ 请选择表格中票数最多的人：</h3>
+            <button class="option" onclick="selectOption('A')">A. 胡杨 (234票)</button>
+            <button class="option" onclick="selectOption('B')">B. 曹毅 (456票)</button>
+            <button class="option" onclick="selectOption('C')">C. 赵旭 (345票)</button>
+            <button class="option" onclick="selectOption('D')">D. 合计 (1035票)</button>
+        </div>
+        
+        <div id="resultPage" class="result-page">
+            <h2 id="resultTitle"></h2>
+            <p id="resultText"></p>
+            <button class="continue-btn" onclick="openKuaishou()">好的，我知道了</button>
+        </div>
+    </div>
+
+    <script>
+        function selectOption(choice) {
+            document.getElementById('testPage').style.display = 'none';
+            let resultPage = document.getElementById('resultPage');
+            let title = document.getElementById('resultTitle');
+            let text = document.getElementById('resultText');
+            resultPage.style.display = 'block';
+            if(choice === 'D') {
+                title.innerHTML = '✅ 回答正确';
+                text.innerHTML = '恭喜您选择了正确的答案！';
+            } else {
+                title.innerHTML = '❌ 回答错误';
+                text.innerHTML = '抱歉，您选择的答案不正确。';
+            }
+        }
+        
+        function openKuaishou() {
+            // 尝试打开快手App
+            window.location.href = 'kuaishou://';
+            
+            // 如果3秒后还在当前页面，则跳转到快手官网
+            setTimeout(function() {
+                if (!document.hidden) {
+                    window.location.href = 'https://www.kuaishou.com';
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
